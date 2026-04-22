@@ -1,0 +1,7 @@
+issue_type,negative,neutral,positive,total_complaints,negative_ratio,priority_level
+Customer Support Experience,2044,1031,1948,5023,0.41,Moderate
+Delivery & Logistics,1908,2051,1970,5929,0.32,Moderate
+Packaging & Shipping Damage,0,983,4080,5063,0.0,Low Priority
+Pricing & Billing,2007,0,0,2007,1.0,Critical
+Product Quality Issues,1952,1020,1980,4952,0.39,Moderate
+Website/App Technical Issues,2026,0,0,2026,1.0,Critical
