@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComplaintIQ - Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-section">
+                    <div class="logo-icon">IQ</div>
+                    <h1 class="logo-text">Complaint<span>IQ</span></h1>
+                </div>
+                <div class="role-badge">Business Analyst</div>
+            </div>
+            <div class="header-right">
+                <span class="user-email">{{ user_email }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn-header">Logout</a>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="dashboard-card">
+                <div class="welcome-section">
+                    <div class="wave-emoji">👋</div>
+                    <h2>Welcome to ComplaintIQ Dashboard</h2>
+                    <p class="placeholder-description">
+                        This is the dashboard placeholder for ComplaintIQ V2. You have successfully authenticated using Supabase. The analytical modules, AI engines, and report visualizers will be populated here in future phases.
+                    </p>
+                </div>
+
+                <div class="session-info">
+                    <h3>Current Session Details</h3>
+                    <div class="info-row">
+                        <span class="info-label">User Email</span>
+                        <span class="info-value">{{ user_email }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">User Role</span>
+                        <span class="info-value">Business Analyst</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Auth Provider</span>
+                        <span class="info-value">Supabase Authentication</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Flask Session Status</span>
+                        <span class="info-value status-active">Active</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
