@@ -26,37 +26,49 @@
             </div>
         </header>
 
-        <main class="dashboard-content">
-            <div class="dashboard-card">
-                <div class="welcome-section">
-                    <div class="wave-emoji">👋</div>
-                    <h2>Welcome to ComplaintIQ Dashboard</h2>
-                    <p class="placeholder-description">
-                        This is the dashboard placeholder for ComplaintIQ V2. You have successfully authenticated using Supabase. The analytical modules, AI engines, and report visualizers will be populated here in future phases.
-                    </p>
-                </div>
+        <div class="app-container">
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="{{ url_for('dashboard') }}" class="nav-item active">📊 Dashboard</a>
+                    <a href="{{ url_for('data_management') }}" class="nav-item">⚙️ Data Management</a>
+                    <a href="#" class="nav-item disabled">📈 Analytics</a>
+                    <a href="#" class="nav-item disabled">🤖 AI Insights</a>
+                    <a href="#" class="nav-item disabled">📋 Reports</a>
+                    <a href="#" class="nav-item disabled">🔔 Notifications</a>
+                </nav>
+            </aside>
+            <main class="main-content centered">
+                <div class="dashboard-card">
+                    <div class="welcome-section">
+                        <div class="wave-emoji">👋</div>
+                        <h2>Welcome to ComplaintIQ Dashboard</h2>
+                        <p class="placeholder-description">
+                            This is the dashboard placeholder for ComplaintIQ V2. You have successfully authenticated using Supabase. The analytical modules, AI engines, and report visualizers will be populated here in future phases.
+                        </p>
+                    </div>
 
-                <div class="session-info">
-                    <h3>Current Session Details</h3>
-                    <div class="info-row">
-                        <span class="info-label">User Email</span>
-                        <span class="info-value">{{ user_email }}</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">User Role</span>
-                        <span class="info-value">Business Analyst</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Auth Provider</span>
-                        <span class="info-value">Supabase Authentication</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="info-label">Flask Session Status</span>
-                        <span class="info-value status-active">Active</span>
+                    <div class="session-info">
+                        <h3>Current Session Details</h3>
+                        <div class="info-row">
+                            <span class="info-label">User Email</span>
+                            <span class="info-value">{{ user_email }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">User Role</span>
+                            <span class="info-value">Business Analyst</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Auth Provider</span>
+                            <span class="info-value">Supabase Authentication</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Flask Session Status</span>
+                            <span class="info-value status-active">Active</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </main>
+            </main>
+        </div>
     </div>
 </body>
 </html>

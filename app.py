@@ -10,6 +10,10 @@ load_dotenv()
 # Initialize Flask application
 app = Flask(__name__)
 
+# Register blueprints
+from routes.complaint_routes import complaint_bp
+app.register_blueprint(complaint_bp)
+
 # Configure secure Flask session signing
 app.secret_key = os.environ.get("FLASK_SECRET_KEY")
 if not app.secret_key:
@@ -141,6 +145,14 @@ def api_login():
 def dashboard():
     """Render the protected Dashboard placeholder."""
     return render_template("dashboard.html", user_email=session.get("user_email"))
+
+
+@app.route("/data-management", methods=["GET"])
+@login_required
+def data_management():
+    """Render the Data Management page."""
+    return render_template("data_management.html", user_email=session.get("user_email"))
+
 
 
 @app.route("/logout", methods=["GET", "POST"])

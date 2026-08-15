@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComplaintIQ - Data Management</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-section">
+                    <div class="logo-icon">IQ</div>
+                    <h1 class="logo-text">Complaint<span>IQ</span></h1>
+                </div>
+                <div class="role-badge">Business Analyst</div>
+            </div>
+            <div class="header-right">
+                <span class="user-email">{{ user_email }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn-header">Logout</a>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <a href="{{ url_for('dashboard') }}" class="nav-item">📊 Dashboard</a>
+                    <a href="{{ url_for('data_management') }}" class="nav-item active">⚙️ Data Management</a>
+                    <a href="#" class="nav-item disabled">📈 Analytics</a>
+                    <a href="#" class="nav-item disabled">🤖 AI Insights</a>
+                    <a href="#" class="nav-item disabled">📋 Reports</a>
+                    <a href="#" class="nav-item disabled">🔔 Notifications</a>
+                </nav>
+            </aside>
+            
+            <main class="main-content">
+                <!-- Page Header -->
+                <div class="page-header-section">
+                    <h2 class="page-title">Data Management</h2>
+                    <p class="page-subtitle">
+                        Manage your organization's complaint data sources. ComplaintIQ processes and normalizes incoming customer feedback to provide unified decision support and AI-driven intelligence.
+                    </p>
+                </div>
+
+                <!-- Data Sources Overview -->
+                <div class="grid-3">
+                    <!-- Source: Company Database -->
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <span class="data-card-title">Company Database</span>
+                            <span class="status-badge status-primary">Primary</span>
+                        </div>
+                        <div class="data-card-description">
+                            Complaint data from the organization's existing system.
+                        </div>
+                        <div class="info-row" style="margin-top: auto; padding: 4px 0 0 0; border: none; font-size: 12.5px;">
+                            <span class="info-label">Status</span>
+                            <span class="info-value" style="color: #fca5a5;">Not Connected Yet</span>
+                        </div>
+                    </div>
+
+                    <!-- Source: CSV Import -->
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <span class="data-card-title">CSV Import</span>
+                            <span class="status-badge status-available">Available</span>
+                        </div>
+                        <div class="data-card-description">
+                            Upload complaint data for development, testing, and demonstration.
+                        </div>
+                        <div class="info-row" style="margin-top: auto; padding: 4px 0 0 0; border: none; font-size: 12.5px;">
+                            <span class="info-label">Status</span>
+                            <span class="info-value" style="color: var(--success);">Ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Source: API Integration -->
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <span class="data-card-title">API Integration</span>
+                            <span class="status-badge status-soon">Coming Soon</span>
+                        </div>
+                        <div class="data-card-description">
+                            Future integration with external company systems.
+                        </div>
+                        <div class="info-row" style="margin-top: auto; padding: 4px 0 0 0; border: none; font-size: 12.5px;">
+                            <span class="info-label">Status</span>
+                            <span class="info-value" style="color: var(--text-muted);">Inactive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Connection Notice & Stats -->
+                <div class="stat-info-banner" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.25); color: #34d399;">
+                    <span>ℹ️</span>
+                    <span>Database successfully connected to Supabase PostgreSQL. Real-time statistics are active.</span>
+                </div>
+
+                <!-- Data Statistics Section -->
+                <div class="grid-4">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Complaints</span>
+                        <span class="stat-value" id="total-complaints">--</span>
+                        <span class="stat-note" id="total-complaints-note">Supabase active</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Latest Data Update</span>
+                        <span class="stat-value" id="latest-update" style="font-size: 1.25rem;">--</span>
+                        <span class="stat-note" id="latest-update-note">Active</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Data Sources</span>
+                        <span class="stat-value" id="data-sources">--</span>
+                        <span class="stat-note" id="data-sources-note">Active</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Processing Status</span>
+                        <span class="stat-value" id="processing-status">--</span>
+                        <span class="stat-note" id="processing-status-note">Pipeline idle</span>
+                    </div>
+                </div>
+
+                <!-- CSV Import Section -->
+                <div class="upload-card">
+                    <h3 class="activity-title" style="margin-bottom: 8px;">Import CSV Data</h3>
+                    <p class="page-subtitle" style="margin-bottom: 24px; font-size: 13.5px;">
+                        Upload local complaint records to perform testing and run local analysis sessions.
+                    </p>
+                    
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-title" id="upload-filename">Select or Drag & Drop a CSV file here</div>
+                        <div class="upload-formats">Supported format: CSV (UTF-8 encoded)</div>
+                        <div class="file-input-wrapper">
+                            <button type="button" class="btn-secondary" style="pointer-events: none;">Browse File</button>
+                            <input type="file" class="file-input" id="csv-file-input" accept=".csv">
+                        </div>
+                    </div>
+
+                    <div class="upload-actions">
+                        <button type="button" class="submit-btn" id="import-btn" style="width: auto; margin-top: 0; padding: 10px 24px;">
+                            Import Data
+                        </button>
+                    </div>
+
+                    <!-- Pipeline Notice -->
+                    <div class="upload-info-msg" id="import-notice" style="display: none;">
+                        <strong>Ingestion Notice:</strong> CSV processing will be connected after the complaint database and ingestion service are implemented.
+                    </div>
+                </div>
+
+                <!-- Recent Data Activity Section -->
+                <div class="activity-card">
+                    <h3 class="activity-title">Recent Ingestion Activity</h3>
+                    <div class="activity-table-wrapper">
+                        <table class="activity-table">
+                            <thead>
+                                <tr>
+                                    <th>Import History</th>
+                                    <th>Data Source</th>
+                                    <th>Records Processed</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activity-table-body">
+                                <!-- Empty state row -->
+                                <tr>
+                                    <td colspan="5" style="padding: 0;">
+                                        <div class="activity-empty">
+                                            No ingestion history records found. Ingestion service is currently inactive.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Validation Preview Modal -->
+    <div id="preview-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📋 Ingestion Preview &amp; Validation Report</h3>
+                <span class="close-modal" id="close-modal-btn">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="preview-meta">
+                    <p><strong>File Name:</strong> <span id="modal-filename">--</span></p>
+                    <p><strong>Total Rows:</strong> <span id="modal-total-rows">0</span></p>
+                </div>
+                <div class="preview-counts">
+                    <div class="count-card count-valid">
+                        <span class="count-num" id="modal-valid-count">0</span>
+                        <span class="count-label">Valid Rows (Will Ingest)</span>
+                    </div>
+                    <div class="count-card count-invalid">
+                        <span class="count-num" id="modal-invalid-count">0</span>
+                        <span class="count-label">Rejected Rows</span>
+                    </div>
+                </div>
+                
+                <div id="modal-columns-section">
+                    <h4 style="margin-top: 10px; color: #f8fafc; font-size: 0.95rem;">Detected Columns</h4>
+                    <div class="detected-tags" id="modal-detected-cols" style="margin-top: 6px;"></div>
+                </div>
+
+                <div id="modal-warnings-section" style="display: none; margin-top: 16px;">
+                    <h4 class="warning-header" style="color: #fbbf24; font-size: 0.95rem; margin-bottom: 6px;">⚠️ Warnings / Duplicate Candidates Skipped</h4>
+                    <ul class="warnings-list" id="modal-warnings-list" style="background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.15); border-radius: 6px; padding: 12px 16px 12px 28px; margin: 0; max-height: 120px; overflow-y: auto; color: #fde047; list-style-type: disc;"></ul>
+                </div>
+
+                <div id="modal-errors-section" style="display: none; margin-top: 16px;">
+                    <h4 class="error-header" style="color: #f87171; font-size: 0.95rem; margin-bottom: 6px;">❌ Sample Row Errors (First 5)</h4>
+                    <div class="error-table-wrapper" style="border: 1px solid rgba(239, 68, 68, 0.15); border-radius: 6px; overflow: hidden;">
+                        <table class="error-table" style="width: 100%; border-collapse: collapse; background: rgba(239, 68, 68, 0.02); font-size: 0.85rem;">
+                            <thead>
+                                <tr style="background: rgba(239, 68, 68, 0.08); color: #f87171; font-weight: 600; text-align: left;">
+                                    <th style="padding: 8px 12px; border-bottom: 1px solid rgba(239, 68, 68, 0.1);">Row</th>
+                                    <th style="padding: 8px 12px; border-bottom: 1px solid rgba(239, 68, 68, 0.1);">Column</th>
+                                    <th style="padding: 8px 12px; border-bottom: 1px solid rgba(239, 68, 68, 0.1);">Error Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modal-errors-tbody" style="color: #fca5a5;"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="modal-samples-section" style="display: none; margin-top: 16px;">
+                    <h4 style="color: #f8fafc; font-size: 0.95rem; margin-bottom: 6px;">📄 Sample Valid Records (First 3)</h4>
+                    <div class="samples-list" id="modal-samples-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+            </div>
+            <div class="modal-footer" style="padding: 16px 20px; border-top: 1px solid #334155; display: flex; justify-content: flex-end; gap: 12px;">
+                <button class="btn-secondary" id="cancel-ingest-btn" style="background: transparent; border: 1px solid #475569; color: #94a3b8; padding: 10px 20px; border-radius: 6px; cursor: pointer;">Cancel</button>
+                <button class="submit-btn" id="confirm-ingest-btn" style="width: auto; margin-top: 0; padding: 10px 20px;">Confirm Ingestion</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Styles -->
+    <style>
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 650px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalFadeIn 0.25s ease-out;
+        }
+        @keyframes modalFadeIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .modal-header h3 {
+            margin: 0;
+            color: #f8fafc;
+            font-size: 1.15rem;
+        }
+        .close-modal {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+        .close-modal:hover {
+            color: #f8fafc;
+        }
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+        .preview-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            background: #0f172a;
+            padding: 10px 16px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+        }
+        .preview-meta p {
+            margin: 0;
+        }
+        .preview-counts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .count-card {
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .count-valid {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #34d399;
+        }
+        .count-invalid {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+        .count-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .count-label {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+        .detected-tags span {
+            background: #334155;
+            color: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+    </style>
+
+    <!-- UI Interactions Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('csv-file-input');
+            const uploadZone = document.getElementById('upload-zone');
+            const filenameDisplay = document.getElementById('upload-filename');
+            const importBtn = document.getElementById('import-btn');
+            const importNotice = document.getElementById('import-notice');
+            
+            // Load dashboard stats & recent activities
+            loadStats();
+            loadActivity();
+
+            async function loadStats() {
+                try {
+                    const res = await fetch('/api/complaints/stats');
+                    const data = await res.json();
+                    if (data.success) {
+                        const stats = data.stats;
+                        document.getElementById('total-complaints').textContent = Number(stats.total_complaints).toLocaleString();
+                        document.getElementById('total-complaints-note').textContent = "Supabase active";
+                        
+                        if (stats.latest_update) {
+                            document.getElementById('latest-update').textContent = stats.latest_update.substring(0, 10);
+                            document.getElementById('latest-update-note').textContent = "Last insert: " + stats.latest_update.substring(11, 16);
+                        } else {
+                            document.getElementById('latest-update').textContent = "--";
+                            document.getElementById('latest-update-note').textContent = "No uploads yet";
+                        }
+                        
+                        document.getElementById('data-sources').textContent = stats.sources_count;
+                        document.getElementById('data-sources-note').textContent = stats.sources_count === 1 ? "1 active source" : `${stats.sources_count} active sources`;
+                        
+                        document.getElementById('processing-status').textContent = stats.processing_status;
+                        document.getElementById('processing-status-note').textContent = "Pipeline online";
+                    }
+                } catch (e) {
+                    console.error("Error loading stats:", e);
+                }
+            }
+
+            async function loadActivity() {
+                try {
+                    const res = await fetch('/api/complaints/activity');
+                    const data = await res.json();
+                    const tbody = document.getElementById('activity-table-body');
+                    if (data.success && data.activity && data.activity.length > 0) {
+                        tbody.innerHTML = '';
+                        data.activity.forEach(item => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td>${item.name}</td>
+                                <td><span class="status-badge status-primary" style="background: #334155; color: #cbd5e1; font-weight: 500; font-size: 11px;">${item.source}</span></td>
+                                <td>${item.records.toLocaleString()}</td>
+                                <td>${item.date}</td>
+                                <td><span class="status-badge status-available">${item.status}</span></td>
+                            `;
+                            tbody.appendChild(row);
+                        });
+                    } else {
+                        tbody.innerHTML = `
+                            <tr>
+                                <td colspan="5" style="padding: 0;">
+                                    <div class="activity-empty">
+                                        No ingestion history records found. Start by importing a CSV file.
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }
+                } catch (e) {
+                    console.error("Error loading activity:", e);
+                }
+            }
+
+            // Handle file selection
+            fileInput.addEventListener('change', function(e) {
+                if (fileInput.files.length > 0) {
+                    const filename = fileInput.files[0].name;
+                    filenameDisplay.textContent = `Selected: ${filename}`;
+                    uploadZone.style.borderColor = 'var(--primary)';
+                    importNotice.style.display = 'none'; 
+                } else {
+                    filenameDisplay.textContent = 'Select or Drag & Drop a CSV file here';
+                    uploadZone.style.borderColor = 'var(--card-border)';
+                }
+            });
+
+            // Handle Drag & Drop styling
+            uploadZone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadZone.style.borderColor = 'var(--primary)';
+                uploadZone.style.backgroundColor = 'rgba(79, 70, 229, 0.05)';
+            });
+
+            uploadZone.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                if (fileInput.files.length === 0) {
+                    uploadZone.style.borderColor = 'var(--card-border)';
+                }
+                uploadZone.style.backgroundColor = 'rgba(8, 12, 30, 0.3)';
+            });
+
+            uploadZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadZone.style.backgroundColor = 'rgba(8, 12, 30, 0.3)';
+                if (e.dataTransfer.files.length > 0) {
+                    fileInput.files = e.dataTransfer.files;
+                    const filename = fileInput.files[0].name;
+                    filenameDisplay.textContent = `Selected: ${filename}`;
+                    uploadZone.style.borderColor = 'var(--primary)';
+                    importNotice.style.display = 'none';
+                }
+            });
+
+            let validRecordsToImport = [];
+
+            // Submit file for validation
+            importBtn.addEventListener('click', async function() {
+                if (fileInput.files.length === 0) {
+                    alert('Please select a CSV file to validate.');
+                    return;
+                }
+                
+                const file = fileInput.files[0];
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                importBtn.disabled = true;
+                importBtn.textContent = 'Validating...';
+                
+                try {
+                    const response = await fetch('/api/complaints/validate-csv', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const report = await response.json();
+                    
+                    importBtn.disabled = false;
+                    importBtn.textContent = 'Import Data';
+                    
+                    if (!response.ok || !report.success) {
+                        alert(report.error || report.message || 'Validation failed.');
+                        return;
+                    }
+                    
+                    // Display validation results in modal
+                    validRecordsToImport = report.valid_records;
+                    
+                    document.getElementById('modal-filename').textContent = file.name;
+                    document.getElementById('modal-total-rows').textContent = report.total_rows;
+                    document.getElementById('modal-valid-count').textContent = report.valid_count;
+                    document.getElementById('modal-invalid-count').textContent = report.invalid_count;
+                    
+                    // Detected columns tags
+                    const tagsContainer = document.getElementById('modal-detected-cols');
+                    tagsContainer.innerHTML = '';
+                    report.detected_columns.forEach(col => {
+                        const tag = document.createElement('span');
+                        tag.style.marginRight = '6px';
+                        tag.style.marginBottom = '6px';
+                        tag.style.display = 'inline-block';
+                        tag.textContent = col;
+                        tagsContainer.appendChild(tag);
+                    });
+                    
+                    // Errors section
+                    const errorsSection = document.getElementById('modal-errors-section');
+                    const errorsTbody = document.getElementById('modal-errors-tbody');
+                    if (report.invalid_count > 0 && report.validation_errors.length > 0) {
+                        errorsTbody.innerHTML = '';
+                        report.validation_errors.slice(0, 5).forEach(err => {
+                            const r = document.createElement('tr');
+                            r.innerHTML = `
+                                <td style="padding: 8px 12px; border-bottom: 1px solid rgba(239, 68, 68, 0.1);">${err.row}</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid rgba(239, 68, 68, 0.1);">${err.column}</td>
+                                <td style="padding: 8px 12px; border-bottom: 1px solid rgba(239, 68, 68, 0.1);">${err.error}</td>
+                            `;
+                            errorsTbody.appendChild(r);
+                        });
+                        errorsSection.style.display = 'block';
+                    } else {
+                        errorsSection.style.display = 'none';
+                    }
+
+                    // Warnings section
+                    const warningsSection = document.getElementById('modal-warnings-section');
+                    const warningsList = document.getElementById('modal-warnings-list');
+                    if (report.warnings && report.warnings.length > 0) {
+                        warningsList.innerHTML = '';
+                        report.warnings.forEach(warn => {
+                            const li = document.createElement('li');
+                            li.style.marginBottom = '4px';
+                            li.textContent = warn.message;
+                            warningsList.appendChild(li);
+                        });
+                        warningsSection.style.display = 'block';
+                    } else {
+                        warningsSection.style.display = 'none';
+                    }
+
+                    // Samples section
+                    const samplesSection = document.getElementById('modal-samples-section');
+                    const samplesList = document.getElementById('modal-samples-list');
+                    if (report.valid_count > 0 && report.valid_records.length > 0) {
+                        samplesList.innerHTML = '';
+                        report.valid_records.slice(0, 3).forEach(rec => {
+                            const div = document.createElement('div');
+                            div.className = 'sample-item';
+                            div.innerHTML = `
+                                <div class="sample-item-header">
+                                    <span>Title: ${rec.title ? rec.title.substring(0, 30) : "N/A"}</span>
+                                    <span>Date: ${rec.complaint_date.substring(0, 10)}</span>
+                                </div>
+                                <div class="sample-item-body" style="font-size: 12px; margin-top: 4px;">${rec.complaint_text.substring(0, 120)}${rec.complaint_text.length > 120 ? '...' : ''}</div>
+                            `;
+                            samplesList.appendChild(div);
+                        });
+                        samplesSection.style.display = 'block';
+                    } else {
+                        samplesSection.style.display = 'none';
+                    }
+                    
+                    // Show modal
+                    document.getElementById('preview-modal').style.display = 'flex';
+                    
+                } catch (e) {
+                    importBtn.disabled = false;
+                    importBtn.textContent = 'Import Data';
+                    console.error("Error validating CSV:", e);
+                    alert('Network or server error during CSV validation.');
+                }
+            });
+
+            // Modal actions
+            const previewModal = document.getElementById('preview-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const cancelIngestBtn = document.getElementById('cancel-ingest-btn');
+            const confirmIngestBtn = document.getElementById('confirm-ingest-btn');
+            
+            function hideModal() {
+                previewModal.style.display = 'none';
+                fileInput.value = '';
+                filenameDisplay.textContent = 'Select or Drag & Drop a CSV file here';
+                uploadZone.style.borderColor = 'var(--card-border)';
+            }
+            
+            closeModalBtn.addEventListener('click', hideModal);
+            cancelIngestBtn.addEventListener('click', hideModal);
+            
+            confirmIngestBtn.addEventListener('click', async function() {
+                if (validRecordsToImport.length === 0) {
+                    alert('No valid records to ingest.');
+                    return;
+                }
+                
+                confirmIngestBtn.disabled = true;
+                confirmIngestBtn.textContent = 'Ingesting...';
+                
+                try {
+                    const response = await fetch('/api/complaints/import', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ records: validRecordsToImport })
+                    });
+                    const result = await response.json();
+                    
+                    confirmIngestBtn.disabled = false;
+                    confirmIngestBtn.textContent = 'Confirm Ingestion';
+                    
+                    if (response.ok && result.success) {
+                        alert(result.message || 'Ingestion completed successfully.');
+                        hideModal();
+                        // Reload stats and activity
+                        loadStats();
+                        loadActivity();
+                    } else {
+                        alert(result.error || 'Ingestion failed.');
+                    }
+                } catch (e) {
+                    confirmIngestBtn.disabled = false;
+                    confirmIngestBtn.textContent = 'Confirm Ingestion';
+                    console.error("Error during ingestion:", e);
+                    alert('Network or server error during ingestion.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
